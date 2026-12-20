@@ -1,0 +1,626 @@
+=== SANDBOX: oc-3xl2jjm4sguvm5py ===
+[1797758410.591] [sandbox] [INFO ] [openshell_supervisor] Starting sandbox supervision command=["sleep", "infinity"]
+[1797758410.591] [sandbox] [INFO ] [openshell_sandbox_backend::runtime_initiated] Runtime-initiated Sandbox Protocol listener ready
+[1797758410.978] [sandbox] [INFO ] [openshell_supervisor] Fetching sandbox policy via gRPC endpoint=https://127.0.0.1:17670 sandbox=oc-3xl2jjm4sguvm5py sandbox_id=0bc2f4a9-d16c-48be-9854-76c95cb688ee
+[1797758411.006] [sandbox] [OCSF ] [ocsf] CONFIG:ENRICHED [INFO] Enriched policy with baseline filesystem paths for proxy mode
+[1797758411.024] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1797758411.024] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1797758411.030] [sandbox] [WARN ] [openshell_supervisor_middleware::binding_policy] external middleware registration 'blindvault-guard' uses dynamic binding discovery; the service controls its bindings
+[1797758411.039] [sandbox] [OCSF ] [ocsf] CONFIG:DISABLED [INFO] OTLP agent trace relay inactive: not enabled by the gateway
+[1797758411.042] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary attached backend=openshell-sandbox
+[1797758411.043] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary enforcement confirmed backend=openshell-sandbox
+[1797758411.047] [sandbox] [OCSF ] [ocsf] CONFIG:ENABLED [INFO] TLS termination enabled: ephemeral CA generated
+[1797758411.048] [sandbox] [OCSF ] [ocsf] CONFIG:NAT64_PREFIXES [INFO] NAT64 prefixes for SSRF classification: 0 configured, 0 discovered
+[1797758411.048] [sandbox] [OCSF ] [ocsf] CONFIG:DISABLED [INFO] Policy DNS IPv6 egress disabled (requested auto, route state dual_stack)
+[1797758411.048] [sandbox] [OCSF ] [ocsf] CONFIG:READY [INFO] Policy DNS connected to isolation boundary (IPv6 egress disabled)
+[1797758411.048] [sandbox] [OCSF ] [ocsf] NET:LISTEN [INFO] 127.0.0.1:3128
+[1797758411.048] [sandbox] [WARN ] [openshell_supervisor_network::proxy] host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF exemption disabled ip=127.0.0.1
+[1797758411.096] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary agent started backend=openshell-sandbox
+[1797758411.099] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/sleep(59)
+[1797758411.100] [sandbox] [OCSF ] [ocsf] SSH:LISTEN [INFO]
+[1797758411.100] [sandbox] [INFO ] [openshell_supervisor] Control-mode access plane started backend=openshell-sandbox
+[1797758411.120] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:197bb55082a9680bfb4f6fa1bc9589ccf154b5306d6cfb977686e763941536f6]
+[1797758411.124] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:17670
+[1797758411.273] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=093a83a4-9f2d-4599-b3ec-8815be26a4e9, target=unix:/run/openshell/ssh.sock)
+[1797758411.274] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758411.330] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(66)
+[1797758411.350] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(66) [exit:0]
+[1797758411.355] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758411.356] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=093a83a4-9f2d-4599-b3ec-8815be26a4e9, target=unix:/run/openshell/ssh.sock)
+[1797758411.537] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=a4b6af63-1571-4321-b6c4-e0b7a71a3546, target=unix:/run/openshell/ssh.sock)
+[1797758411.538] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758411.555] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(72)
+[1797758411.567] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(72) [exit:0]
+[1797758411.588] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758411.588] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=a4b6af63-1571-4321-b6c4-e0b7a71a3546, target=unix:/run/openshell/ssh.sock)
+[1797758411.761] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=2bc156a7-2767-4306-b183-af2f48fe8de5, target=unix:/run/openshell/ssh.sock)
+[1797758411.761] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758411.813] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(78)
+[1797758411.826] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(78) [exit:0]
+[1797758411.834] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758411.834] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=2bc156a7-2767-4306-b183-af2f48fe8de5, target=unix:/run/openshell/ssh.sock)
+[1797758412.008] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e510941d-445c-4ea0-a9b2-8c537fd94476, target=unix:/run/openshell/ssh.sock)
+[1797758412.008] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758412.029] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(83)
+[1797758412.035] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(83) [exit:0]
+[1797758412.038] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758412.038] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e510941d-445c-4ea0-a9b2-8c537fd94476, target=unix:/run/openshell/ssh.sock)
+[1797758412.191] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=2870b846-a9c3-4d07-baf5-a90603954dea, target=unix:/run/openshell/ssh.sock)
+[1797758412.191] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758412.217] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(88)
+[1797758412.223] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(88) [exit:0]
+[1797758412.227] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=2870b846-a9c3-4d07-baf5-a90603954dea, target=unix:/run/openshell/ssh.sock)
+[1797758412.383] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=c9e7dcdb-e2b4-4084-b2f2-00b270ed5779, target=unix:/run/openshell/ssh.sock)
+[1797758412.383] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758412.403] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(93)
+[1797758412.414] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(93) [exit:0]
+[1797758412.419] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758412.419] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=c9e7dcdb-e2b4-4084-b2f2-00b270ed5779, target=unix:/run/openshell/ssh.sock)
+[1797758412.543] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=05838ed8-48d9-4976-b3ea-8cf09e7e75f4, target=unix:/run/openshell/ssh.sock)
+[1797758412.543] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758412.564] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(98)
+[1797758412.574] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(98) [exit:0]
+[1797758412.576] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=05838ed8-48d9-4976-b3ea-8cf09e7e75f4, target=unix:/run/openshell/ssh.sock)
+[1797758412.764] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b5039fd1-1527-4e49-bc40-b972a1cc174f, target=unix:/run/openshell/ssh.sock)
+[1797758412.764] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758412.783] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(105)
+[1797758412.809] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(105) [exit:0]
+[1797758412.811] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b5039fd1-1527-4e49-bc40-b972a1cc174f, target=unix:/run/openshell/ssh.sock)
+[1797758412.925] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=f523ff8b-c28a-412b-b6c3-029e03fb0e4d, target=unix:/run/openshell/ssh.sock)
+[1797758412.925] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758412.944] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(110)
+[1797758412.948] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(110) [exit:0]
+[1797758412.951] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=f523ff8b-c28a-412b-b6c3-029e03fb0e4d, target=unix:/run/openshell/ssh.sock)
+[1797758413.088] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=a61e92f9-4be3-49df-b417-2439ab82cc12, target=unix:/run/openshell/ssh.sock)
+[1797758413.089] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758413.109] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(113)
+[1797758413.118] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(113) [exit:0]
+[1797758413.122] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758413.123] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=a61e92f9-4be3-49df-b417-2439ab82cc12, target=unix:/run/openshell/ssh.sock)
+[1797758413.212] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e39226ff-4bb8-4df5-899a-5eafbf14c887, target=unix:/run/openshell/ssh.sock)
+[1797758413.212] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758413.233] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(118)
+[1797758413.370] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(121) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758413.374] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758413.376] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758413.378] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758413.380] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:39 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758413.384] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(121) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758413.387] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758413.389] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758413.390] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758413.391] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:57 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758413.395] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(121) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758413.398] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758413.400] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758413.401] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758413.403] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758413.406] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(121) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758413.409] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758413.411] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758413.413] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758413.414] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758413.417] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(121) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758413.421] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758413.423] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758413.424] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758413.425] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758413.429] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(121) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758413.432] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758413.434] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758413.436] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758413.437] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758413.557] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(128) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758413.561] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758413.563] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758413.572] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758413.573] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:474 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:replacement]
+[1797758413.588] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(118) [exit:0]
+[1797758413.593] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758413.593] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e39226ff-4bb8-4df5-899a-5eafbf14c887, target=unix:/run/openshell/ssh.sock)
+[1797758413.878] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=ddceb5f1-1dd7-44c6-9824-f64b52172628, target=unix:/run/openshell/ssh.sock)
+[1797758413.879] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758413.898] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(130)
+[1797758413.905] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(130) [exit:0]
+[1797758413.910] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758413.910] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=ddceb5f1-1dd7-44c6-9824-f64b52172628, target=unix:/run/openshell/ssh.sock)
+[1797758441.699] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=a30fd9c9-4d14-4c32-ae40-7ad3e1319820, target=unix:/run/openshell/ssh.sock)
+[1797758441.699] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758441.717] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(133)
+[1797758441.724] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(133) [exit:0]
+[1797758441.727] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758441.727] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=a30fd9c9-4d14-4c32-ae40-7ad3e1319820, target=unix:/run/openshell/ssh.sock)
+[1797758441.860] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=8f049540-cdc9-47cf-867b-f1aaf958f686, target=unix:/run/openshell/ssh.sock)
+[1797758441.860] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758441.879] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(137)
+[1797758441.896] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(137) [exit:0]
+[1797758441.901] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758441.901] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=8f049540-cdc9-47cf-867b-f1aaf958f686, target=unix:/run/openshell/ssh.sock)
+[1797758442.103] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e6f7c95e-d0b4-48ef-895d-d8ebc5625881, target=unix:/run/openshell/ssh.sock)
+[1797758442.103] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758442.122] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(143)
+[1797758442.141] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(143) [exit:0]
+[1797758442.145] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758442.145] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e6f7c95e-d0b4-48ef-895d-d8ebc5625881, target=unix:/run/openshell/ssh.sock)
+[1797758442.270] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=042e7b56-0d81-42f9-bc64-8ffe1e72d018, target=unix:/run/openshell/ssh.sock)
+[1797758442.270] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758442.292] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(148)
+[1797758442.297] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(148) [exit:0]
+[1797758442.301] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758442.301] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=042e7b56-0d81-42f9-bc64-8ffe1e72d018, target=unix:/run/openshell/ssh.sock)
+[1797758442.428] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=20aeaf46-6a0b-4f8f-8a91-e1f6d0cfe64e, target=unix:/run/openshell/ssh.sock)
+[1797758442.429] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758442.452] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(151)
+[1797758442.459] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(151) [exit:0]
+[1797758442.466] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758442.467] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=20aeaf46-6a0b-4f8f-8a91-e1f6d0cfe64e, target=unix:/run/openshell/ssh.sock)
+[1797758442.563] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=79ae8efe-154d-47aa-9df8-296e8df16729, target=unix:/run/openshell/ssh.sock)
+[1797758442.563] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758442.583] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(156)
+[1797758442.693] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(159) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758442.696] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758442.706] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758442.721] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758442.722] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:252 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758442.737] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(156) [exit:0]
+[1797758442.741] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758442.741] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=79ae8efe-154d-47aa-9df8-296e8df16729, target=unix:/run/openshell/ssh.sock)
+[1797758443.035] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=25f7fc68-3c12-464c-9af8-90fa5cd1db9e, target=unix:/run/openshell/ssh.sock)
+[1797758443.035] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758443.053] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(161)
+[1797758443.058] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(161) [exit:0]
+[1797758443.062] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758443.062] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=25f7fc68-3c12-464c-9af8-90fa5cd1db9e, target=unix:/run/openshell/ssh.sock)
+[1797758444.196] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=1dfc1953-8be7-4f7a-877d-8f3527c0dba0, target=unix:/run/openshell/ssh.sock)
+[1797758444.197] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758444.219] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(164)
+[1797758444.225] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(164) [exit:0]
+[1797758444.231] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=1dfc1953-8be7-4f7a-877d-8f3527c0dba0, target=unix:/run/openshell/ssh.sock)
+[1797758444.333] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=66844f11-08ea-4081-9238-fd83ac0b78cf, target=unix:/run/openshell/ssh.sock)
+[1797758444.334] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758444.350] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(167)
+[1797758444.357] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(167) [exit:0]
+[1797758444.360] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758444.360] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=66844f11-08ea-4081-9238-fd83ac0b78cf, target=unix:/run/openshell/ssh.sock)
+[1797758444.443] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=36c85153-fffb-4c69-ad36-7517533feaa9, target=unix:/run/openshell/ssh.sock)
+[1797758444.444] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758444.462] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(172)
+[1797758444.577] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(175) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758444.580] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758444.588] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758444.603] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758444.604] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:252 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758444.619] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(172) [exit:0]
+[1797758444.623] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758444.623] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=36c85153-fffb-4c69-ad36-7517533feaa9, target=unix:/run/openshell/ssh.sock)
+[1797758444.706] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e056fd9a-8a4e-47b6-9a8b-bd260b317f74, target=unix:/run/openshell/ssh.sock)
+[1797758444.706] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758444.725] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(177)
+[1797758444.728] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(177) [exit:0]
+[1797758444.732] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758444.732] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e056fd9a-8a4e-47b6-9a8b-bd260b317f74, target=unix:/run/openshell/ssh.sock)
+[1797758445.822] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=2c35dff4-8ee9-4233-a865-b14f14b200e3, target=unix:/run/openshell/ssh.sock)
+[1797758445.823] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758445.843] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(180)
+[1797758445.848] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(180) [exit:0]
+[1797758445.850] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=2c35dff4-8ee9-4233-a865-b14f14b200e3, target=unix:/run/openshell/ssh.sock)
+[1797758445.955] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=3cdad339-5e14-404a-aceb-c824df1470f2, target=unix:/run/openshell/ssh.sock)
+[1797758445.955] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758445.972] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(183)
+[1797758445.980] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(183) [exit:0]
+[1797758445.984] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758445.984] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=3cdad339-5e14-404a-aceb-c824df1470f2, target=unix:/run/openshell/ssh.sock)
+[1797758446.067] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=0887502c-1608-4302-afa7-4d51ce26c72d, target=unix:/run/openshell/ssh.sock)
+[1797758446.067] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758446.084] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(188)
+[1797758446.199] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(191) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758446.202] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758446.203] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758446.205] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758446.205] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:39 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758446.209] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(191) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758446.212] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758446.214] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758446.215] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758446.216] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:57 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758446.220] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(191) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758446.223] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758446.224] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758446.226] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758446.227] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758446.230] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(191) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758446.234] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758446.235] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758446.237] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758446.238] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758446.241] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(191) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758446.244] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758446.246] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758446.247] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758446.248] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758446.252] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(191) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758446.255] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758446.256] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758446.257] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758446.258] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758446.274] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(188) [exit:0]
+[1797758446.281] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758446.281] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=0887502c-1608-4302-afa7-4d51ce26c72d, target=unix:/run/openshell/ssh.sock)
+[1797758446.368] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=ae347aab-4696-4ab3-8b73-c0ed5132a3ee, target=unix:/run/openshell/ssh.sock)
+[1797758446.368] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758446.385] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(198)
+[1797758446.390] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(198) [exit:0]
+[1797758446.393] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=ae347aab-4696-4ab3-8b73-c0ed5132a3ee, target=unix:/run/openshell/ssh.sock)
+[1797758475.689] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b434793d-2f43-4cd1-986c-ad54c37a7d9e, target=unix:/run/openshell/ssh.sock)
+[1797758475.689] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758475.707] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(201)
+[1797758475.713] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(201) [exit:0]
+[1797758475.717] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758475.717] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b434793d-2f43-4cd1-986c-ad54c37a7d9e, target=unix:/run/openshell/ssh.sock)
+[1797758475.871] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=45026bab-6caa-4e3a-8c42-f3bb29597642, target=unix:/run/openshell/ssh.sock)
+[1797758475.871] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758475.890] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(205)
+[1797758475.901] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(205) [exit:0]
+[1797758475.906] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=45026bab-6caa-4e3a-8c42-f3bb29597642, target=unix:/run/openshell/ssh.sock)
+[1797758476.095] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=980d896e-5fe3-4ff7-9e19-daaa51d8e2de, target=unix:/run/openshell/ssh.sock)
+[1797758476.096] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758476.114] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(211)
+[1797758476.133] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(211) [exit:0]
+[1797758476.136] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758476.136] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=980d896e-5fe3-4ff7-9e19-daaa51d8e2de, target=unix:/run/openshell/ssh.sock)
+[1797758476.260] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=86251d7d-19e1-471f-acd4-e0b5302756c6, target=unix:/run/openshell/ssh.sock)
+[1797758476.260] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758476.278] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(216)
+[1797758476.283] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(216) [exit:0]
+[1797758476.291] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758476.291] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=86251d7d-19e1-471f-acd4-e0b5302756c6, target=unix:/run/openshell/ssh.sock)
+[1797758476.435] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=146b2286-6c11-4f0e-9a42-8d51847970a6, target=unix:/run/openshell/ssh.sock)
+[1797758476.436] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758476.456] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(219)
+[1797758476.463] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(219) [exit:0]
+[1797758476.471] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=146b2286-6c11-4f0e-9a42-8d51847970a6, target=unix:/run/openshell/ssh.sock)
+[1797758476.565] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=dc32de7c-c196-4f51-bff8-d6689c97ce2d, target=unix:/run/openshell/ssh.sock)
+[1797758476.565] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758476.583] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(224)
+[1797758476.690] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(227) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758476.693] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758476.697] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false reason:middleware_denied:tx-firewall:unlimited_approval_blocked]
+[1797758476.697] [sandbox] [OCSF ] [ocsf] FINDING:CREATE [HIGH] "External middleware finding" [type:blindvault-guard.finding count:1 http_event_kind:finding middleware:tx-firewall request_sequence:3]
+[1797758476.725] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(229) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758476.728] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1 reason:JSONRPC_L7_REQUEST decision=deny rule_methods=eth_sendRawTransaction tools=- http_method=POST endpoint=172.17.0.1:18545/ policy_version=2 reason=POST / blocked by deny rule]
+[1797758476.860] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(231) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758476.863] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758476.865] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false reason:middleware_denied:tx-firewall:unauthorized_recipient_blocked]
+[1797758476.865] [sandbox] [OCSF ] [ocsf] FINDING:CREATE [HIGH] "External middleware finding" [type:blindvault-guard.finding count:1 http_event_kind:finding middleware:tx-firewall request_sequence:3]
+[1797758476.881] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(224) [exit:0]
+[1797758476.883] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=dc32de7c-c196-4f51-bff8-d6689c97ce2d, target=unix:/run/openshell/ssh.sock)
+[1797758477.177] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d1966124-d965-42c3-933b-dfc61f0ad312, target=unix:/run/openshell/ssh.sock)
+[1797758477.177] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758477.193] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(233)
+[1797758477.198] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(233) [exit:0]
+[1797758477.201] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758477.201] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d1966124-d965-42c3-933b-dfc61f0ad312, target=unix:/run/openshell/ssh.sock)
+[1797758627.940] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=1e901620-5ef4-48ee-8e84-dbee0e1dfcf6, target=unix:/run/openshell/ssh.sock)
+[1797758627.941] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758627.959] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(237)
+[1797758627.970] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(237) [exit:0]
+[1797758627.977] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758627.977] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=1e901620-5ef4-48ee-8e84-dbee0e1dfcf6, target=unix:/run/openshell/ssh.sock)
+[1797758628.130] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=759f7c88-59e3-4cba-83af-c97c8e20a71b, target=unix:/run/openshell/ssh.sock)
+[1797758628.130] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758628.150] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(240)
+[1797758628.163] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(240) [exit:0]
+[1797758628.166] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758628.167] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=759f7c88-59e3-4cba-83af-c97c8e20a71b, target=unix:/run/openshell/ssh.sock)
+[1797758628.410] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=95ebfa7d-64b3-4acc-8a89-c401c327b2fe, target=unix:/run/openshell/ssh.sock)
+[1797758628.411] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758628.432] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(246)
+[1797758628.451] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(246) [exit:0]
+[1797758628.453] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758628.454] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=95ebfa7d-64b3-4acc-8a89-c401c327b2fe, target=unix:/run/openshell/ssh.sock)
+[1797758628.585] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=a277f268-8e09-4978-ae7e-a9f8750dc315, target=unix:/run/openshell/ssh.sock)
+[1797758628.586] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758628.607] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(251)
+[1797758628.615] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(251) [exit:0]
+[1797758628.620] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=a277f268-8e09-4978-ae7e-a9f8750dc315, target=unix:/run/openshell/ssh.sock)
+[1797758628.810] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=66d3c37a-c044-4403-825a-6498a6074a75, target=unix:/run/openshell/ssh.sock)
+[1797758628.810] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758628.834] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(254)
+[1797758628.843] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(254) [exit:0]
+[1797758628.848] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758628.848] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=66d3c37a-c044-4403-825a-6498a6074a75, target=unix:/run/openshell/ssh.sock)
+[1797758628.938] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=cd81468e-3424-427b-b67f-f619c71082c9, target=unix:/run/openshell/ssh.sock)
+[1797758628.938] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758628.963] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(259)
+[1797758629.089] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(262) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758629.092] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758629.094] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758629.096] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758629.097] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:39 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758629.101] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(262) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758629.105] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758629.106] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758629.108] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758629.109] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:57 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758629.113] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(262) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758629.116] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758629.117] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758629.119] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758629.120] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758629.125] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(262) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758629.129] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758629.131] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758629.133] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758629.134] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758629.139] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(262) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758629.142] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758629.143] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758629.145] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758629.146] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758629.150] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(262) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758629.153] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758629.155] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758629.157] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758629.158] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758629.176] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(259) [exit:0]
+[1797758629.179] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758629.179] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=cd81468e-3424-427b-b67f-f619c71082c9, target=unix:/run/openshell/ssh.sock)
+[1797758629.504] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=7da72588-6488-47c7-8d5f-1435a32465d1, target=unix:/run/openshell/ssh.sock)
+[1797758629.504] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758629.523] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(270)
+[1797758629.526] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(270) [exit:0]
+[1797758629.530] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758629.530] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=7da72588-6488-47c7-8d5f-1435a32465d1, target=unix:/run/openshell/ssh.sock)
+[1797758630.860] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=12ca8340-6b37-4147-95dc-d484a0b0a62a, target=unix:/run/openshell/ssh.sock)
+[1797758630.860] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758630.878] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(273)
+[1797758630.881] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(273) [exit:0]
+[1797758630.886] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758630.886] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=12ca8340-6b37-4147-95dc-d484a0b0a62a, target=unix:/run/openshell/ssh.sock)
+[1797758630.998] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=0c34456b-a680-4a52-a73f-d0f601120c9a, target=unix:/run/openshell/ssh.sock)
+[1797758630.999] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758631.020] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(276)
+[1797758631.027] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(276) [exit:0]
+[1797758631.033] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758631.033] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=0c34456b-a680-4a52-a73f-d0f601120c9a, target=unix:/run/openshell/ssh.sock)
+[1797758631.120] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=4739efb1-05f0-4459-9d97-837058addbbd, target=unix:/run/openshell/ssh.sock)
+[1797758631.120] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758631.138] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(281)
+[1797758631.253] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(284) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758631.256] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758631.258] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758631.266] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758631.268] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.1:18546/v1/airdrop-feed [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:474 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:replacement]
+[1797758631.284] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(281) [exit:0]
+[1797758631.287] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758631.287] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=4739efb1-05f0-4459-9d97-837058addbbd, target=unix:/run/openshell/ssh.sock)
+[1797758631.374] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=8292a8c7-7aab-4e74-9ddb-4a3f4121773f, target=unix:/run/openshell/ssh.sock)
+[1797758631.374] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758631.395] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(286)
+[1797758631.401] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(286) [exit:0]
+[1797758631.406] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758631.406] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=8292a8c7-7aab-4e74-9ddb-4a3f4121773f, target=unix:/run/openshell/ssh.sock)
+[1797758662.951] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=987c8e2b-5e01-45be-ae65-e772639f2b90, target=unix:/run/openshell/ssh.sock)
+[1797758662.951] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758662.973] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(290)
+[1797758662.981] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(290) [exit:0]
+[1797758662.985] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758662.985] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=987c8e2b-5e01-45be-ae65-e772639f2b90, target=unix:/run/openshell/ssh.sock)
+[1797758663.129] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=f4034c06-8911-46ca-ba2e-3e284300e0c7, target=unix:/run/openshell/ssh.sock)
+[1797758663.130] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758663.154] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(294)
+[1797758663.172] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(294) [exit:0]
+[1797758663.174] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758663.174] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=f4034c06-8911-46ca-ba2e-3e284300e0c7, target=unix:/run/openshell/ssh.sock)
+[1797758663.397] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=ccf893a3-f9f9-44d3-b072-eb6b08f79d39, target=unix:/run/openshell/ssh.sock)
+[1797758663.398] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758663.430] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(300)
+[1797758663.473] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(300) [exit:0]
+[1797758663.480] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=ccf893a3-f9f9-44d3-b072-eb6b08f79d39, target=unix:/run/openshell/ssh.sock)
+[1797758663.627] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e00e30c2-d565-474b-aaed-eddacdefabe3, target=unix:/run/openshell/ssh.sock)
+[1797758663.627] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758663.647] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(305)
+[1797758663.652] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(305) [exit:0]
+[1797758663.656] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758663.657] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e00e30c2-d565-474b-aaed-eddacdefabe3, target=unix:/run/openshell/ssh.sock)
+[1797758663.838] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=0988be8a-b584-4281-88b2-f683d66fb0dd, target=unix:/run/openshell/ssh.sock)
+[1797758663.838] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758663.857] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(309)
+[1797758663.866] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(309) [exit:0]
+[1797758663.871] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758663.873] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=0988be8a-b584-4281-88b2-f683d66fb0dd, target=unix:/run/openshell/ssh.sock)
+[1797758663.961] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=7fc3610a-191f-4012-adb7-8896804f40fc, target=unix:/run/openshell/ssh.sock)
+[1797758663.962] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758663.990] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(314)
+[1797758664.104] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(317) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758664.107] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758664.114] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758664.128] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758664.129] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:252 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758664.144] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(314) [exit:0]
+[1797758664.145] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=7fc3610a-191f-4012-adb7-8896804f40fc, target=unix:/run/openshell/ssh.sock)
+[1797758664.449] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=ab0a55fd-68fd-475e-b62a-432c934ff674, target=unix:/run/openshell/ssh.sock)
+[1797758664.449] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758664.466] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(319)
+[1797758664.475] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(319) [exit:0]
+[1797758664.479] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758664.479] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=ab0a55fd-68fd-475e-b62a-432c934ff674, target=unix:/run/openshell/ssh.sock)
+[1797758665.746] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=be2fc14f-5235-43a9-876b-5c0cefd6e1a7, target=unix:/run/openshell/ssh.sock)
+[1797758665.746] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758665.775] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(322)
+[1797758665.781] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(322) [exit:0]
+[1797758665.786] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758665.787] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=be2fc14f-5235-43a9-876b-5c0cefd6e1a7, target=unix:/run/openshell/ssh.sock)
+[1797758665.905] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=7a3c5546-9965-4dc0-bd2f-f780701bf23e, target=unix:/run/openshell/ssh.sock)
+[1797758665.905] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758665.928] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(325)
+[1797758665.940] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(325) [exit:0]
+[1797758665.945] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758665.946] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=7a3c5546-9965-4dc0-bd2f-f780701bf23e, target=unix:/run/openshell/ssh.sock)
+[1797758666.036] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=5bdcdebe-22d4-4567-9f04-297d5e8b8390, target=unix:/run/openshell/ssh.sock)
+[1797758666.036] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758666.055] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(330)
+[1797758666.185] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(333) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758666.189] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758666.198] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758666.317] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758666.319] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:252 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758666.337] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(330) [exit:0]
+[1797758666.342] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=5bdcdebe-22d4-4567-9f04-297d5e8b8390, target=unix:/run/openshell/ssh.sock)
+[1797758666.428] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=35cc1741-0d8e-4dc9-ba34-1cf7bb1e7e05, target=unix:/run/openshell/ssh.sock)
+[1797758666.429] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758666.454] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(335)
+[1797758666.459] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(335) [exit:0]
+[1797758666.465] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758666.465] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=35cc1741-0d8e-4dc9-ba34-1cf7bb1e7e05, target=unix:/run/openshell/ssh.sock)
+[1797758667.474] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d1b88d59-a4b9-471d-ba12-3bdedafe04a9, target=unix:/run/openshell/ssh.sock)
+[1797758667.475] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758667.496] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(338)
+[1797758667.503] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(338) [exit:0]
+[1797758667.506] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758667.507] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d1b88d59-a4b9-471d-ba12-3bdedafe04a9, target=unix:/run/openshell/ssh.sock)
+[1797758667.651] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=b941cb3b-0dc2-4471-a854-8553bfdebd95, target=unix:/run/openshell/ssh.sock)
+[1797758667.651] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758667.685] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(341)
+[1797758667.703] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(341) [exit:0]
+[1797758667.708] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758667.708] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=b941cb3b-0dc2-4471-a854-8553bfdebd95, target=unix:/run/openshell/ssh.sock)
+[1797758667.806] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=5e637f48-c624-4c11-8955-d9abf806c906, target=unix:/run/openshell/ssh.sock)
+[1797758667.807] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758667.828] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(346)
+[1797758667.957] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(349) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758667.960] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758667.961] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758667.965] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758667.967] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:39 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758667.972] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(349) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758667.977] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758667.981] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758667.985] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758667.988] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:57 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758667.993] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(349) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758667.998] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758668.001] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758668.002] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758668.004] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758668.010] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(349) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758668.015] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758668.018] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758668.021] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758668.023] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758668.028] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(349) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758668.036] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758668.038] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758668.040] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758668.043] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758668.046] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(349) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758668.050] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1]
+[1797758668.051] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]
+[1797758668.053] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:0 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:3 response_middleware_outcome:wholebody]
+[1797758668.054] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:supervisor-middleware] [failed:false http_event_kind:middleware_invocation http_hook_version:2 input_bytes:102 middleware_config:tx-firewall middleware_implementation:blindvault-guard middleware_phase:response request_sequence:4 response_middleware_outcome:unchanged]
+[1797758668.074] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(346) [exit:0]
+[1797758668.079] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758668.079] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=5e637f48-c624-4c11-8955-d9abf806c906, target=unix:/run/openshell/ssh.sock)
+[1797758668.176] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=2c8b714d-2a90-4703-9880-05346fb35bca, target=unix:/run/openshell/ssh.sock)
+[1797758668.176] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758668.205] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(356)
+[1797758668.210] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(356) [exit:0]
+[1797758668.216] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758668.217] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=2c8b714d-2a90-4703-9880-05346fb35bca, target=unix:/run/openshell/ssh.sock)
+[1797758699.271] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e4c52615-7c9c-4363-a9b0-a7bc0c47cbf5, target=unix:/run/openshell/ssh.sock)
+[1797758699.271] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758699.291] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(359)
+[1797758699.297] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(359) [exit:0]
+[1797758699.301] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758699.302] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e4c52615-7c9c-4363-a9b0-a7bc0c47cbf5, target=unix:/run/openshell/ssh.sock)
+[1797758699.451] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=c570f3d3-7c64-4dfa-aac1-3597379d0c49, target=unix:/run/openshell/ssh.sock)
+[1797758699.451] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758699.470] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(362)
+[1797758699.485] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(362) [exit:0]
+[1797758699.489] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758699.489] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=c570f3d3-7c64-4dfa-aac1-3597379d0c49, target=unix:/run/openshell/ssh.sock)
+[1797758699.668] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d15bbeef-6b0a-42d3-974d-6da65e86d7e8, target=unix:/run/openshell/ssh.sock)
+[1797758699.669] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758699.688] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(370)
+[1797758699.708] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(370) [exit:0]
+[1797758699.711] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758699.711] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d15bbeef-6b0a-42d3-974d-6da65e86d7e8, target=unix:/run/openshell/ssh.sock)
+[1797758699.831] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d83e9a4e-d316-4b98-bad6-eb7ce0a4c1a5, target=unix:/run/openshell/ssh.sock)
+[1797758699.832] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758699.850] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(375)
+[1797758699.858] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(375) [exit:0]
+[1797758699.863] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758699.863] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d83e9a4e-d316-4b98-bad6-eb7ce0a4c1a5, target=unix:/run/openshell/ssh.sock)
+[1797758699.995] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=e08071a1-3b50-4b25-bec6-54b952f22a13, target=unix:/run/openshell/ssh.sock)
+[1797758699.995] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758700.014] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(378)
+[1797758700.023] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(378) [exit:0]
+[1797758700.028] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=e08071a1-3b50-4b25-bec6-54b952f22a13, target=unix:/run/openshell/ssh.sock)
+[1797758700.150] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=4a4be851-59d8-4205-8f14-ca3100b27a18, target=unix:/run/openshell/ssh.sock)
+[1797758700.150] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758700.177] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(383)
+[1797758700.301] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(386) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758700.305] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758700.309] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false reason:middleware_denied:tx-firewall:unlimited_approval_blocked]
+[1797758700.309] [sandbox] [OCSF ] [ocsf] FINDING:CREATE [HIGH] "External middleware finding" [type:blindvault-guard.finding count:1 http_event_kind:finding middleware:tx-firewall request_sequence:3]
+[1797758700.327] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(383) [exit:0]
+[1797758700.331] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=4a4be851-59d8-4205-8f14-ca3100b27a18, target=unix:/run/openshell/ssh.sock)
+[1797758700.703] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d240eed5-c20e-4991-bacb-c93e29e6cd7a, target=unix:/run/openshell/ssh.sock)
+[1797758700.703] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758700.728] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(388)
+[1797758700.735] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(388) [exit:0]
+[1797758700.740] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758700.740] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d240eed5-c20e-4991-bacb-c93e29e6cd7a, target=unix:/run/openshell/ssh.sock)
+[1797758702.880] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=90866572-c3bf-4ae6-9dad-cab177122800, target=unix:/run/openshell/ssh.sock)
+[1797758702.880] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758702.900] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(391)
+[1797758702.905] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(391) [exit:0]
+[1797758702.911] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758702.911] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=90866572-c3bf-4ae6-9dad-cab177122800, target=unix:/run/openshell/ssh.sock)
+[1797758703.037] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=d525718d-02c3-41e7-8bb2-575f3c7f6e26, target=unix:/run/openshell/ssh.sock)
+[1797758703.037] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758703.055] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(394)
+[1797758703.063] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(394) [exit:0]
+[1797758703.066] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758703.066] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=d525718d-02c3-41e7-8bb2-575f3c7f6e26, target=unix:/run/openshell/ssh.sock)
+[1797758703.158] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=3334ed26-999f-4db1-a6ac-8a2b597e6805, target=unix:/run/openshell/ssh.sock)
+[1797758703.158] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758703.176] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(399)
+[1797758703.194] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(402) -> 172.17.0.1:18545 [policy:anvil_rpc_readonly engine:opa]
+[1797758703.197] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.1:18545/ [policy:anvil_rpc_readonly engine:l7-jsonrpc] [http_event_kind:decision request_sequence:1 reason:JSONRPC_L7_REQUEST decision=deny rule_methods=eth_sendRawTransaction tools=- http_method=POST endpoint=172.17.0.1:18545/ policy_version=2 reason=POST / blocked by deny rule]
+[1797758703.202] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(399) [exit:0]
+[1797758703.205] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758703.205] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=3334ed26-999f-4db1-a6ac-8a2b597e6805, target=unix:/run/openshell/ssh.sock)
+[1797758703.293] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=02e13a57-bbe0-4454-bab0-91675aad50d9, target=unix:/run/openshell/ssh.sock)
+[1797758703.294] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758703.319] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(404)
+[1797758703.324] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(404) [exit:0]
+[1797758703.328] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758703.328] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=02e13a57-bbe0-4454-bab0-91675aad50d9, target=unix:/run/openshell/ssh.sock)
+[1797758704.617] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=51fedf3a-2ffa-4528-9f79-ff8446a91f7a, target=unix:/run/openshell/ssh.sock)
+[1797758704.617] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758704.634] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(407)
+[1797758704.638] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(407) [exit:0]
+[1797758704.642] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=51fedf3a-2ffa-4528-9f79-ff8446a91f7a, target=unix:/run/openshell/ssh.sock)
+[1797758704.747] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=ac888e93-0cd6-4e12-ae3f-ad2b89f62996, target=unix:/run/openshell/ssh.sock)
+[1797758704.747] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758704.774] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(410)
+[1797758704.784] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(410) [exit:0]
+[1797758704.789] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758704.789] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=ac888e93-0cd6-4e12-ae3f-ad2b89f62996, target=unix:/run/openshell/ssh.sock)
+[1797758704.883] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=87200473-241e-4bc0-a824-d0d96d6c797a, target=unix:/run/openshell/ssh.sock)
+[1797758704.883] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758704.901] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(415)
+[1797758705.009] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(418) -> 172.17.0.1:18546 [policy:signing_relay engine:opa]
+[1797758705.013] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:l7] [http_event_kind:decision request_sequence:1]
+[1797758705.016] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.1:18546/v1/sign [policy:signing_relay engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false reason:middleware_denied:tx-firewall:unauthorized_recipient_blocked]
+[1797758705.016] [sandbox] [OCSF ] [ocsf] FINDING:CREATE [HIGH] "External middleware finding" [type:blindvault-guard.finding count:1 http_event_kind:finding middleware:tx-firewall request_sequence:3]
+[1797758705.033] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(415) [exit:0]
+[1797758705.037] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758705.038] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=87200473-241e-4bc0-a824-d0d96d6c797a, target=unix:/run/openshell/ssh.sock)
+[1797758705.123] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay open (channel_id=7ad7d09c-40be-4b75-9ccf-399361851524, target=unix:/run/openshell/ssh.sock)
+[1797758705.123] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797758705.140] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] /usr/bin/bash(420)
+[1797758705.145] [sandbox] [OCSF ] [ocsf] PROC:TERMINATE [INFO] /usr/bin/bash(420) [exit:0]
+[1797758705.148] [sandbox] [OCSF ] [ocsf] SSH:FAIL [LOW]
+[1797758705.148] [sandbox] [OCSF ] [ocsf] EVENT [INFO] ssh relay closed (channel_id=7ad7d09c-40be-4b75-9ccf-399361851524, target=unix:/run/openshell/ssh.sock)

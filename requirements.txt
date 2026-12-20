@@ -1,0 +1,10 @@
+grpcio>=1.68.0
+grpcio-tools>=1.68.0
+protobuf>=5.28.0
+pyyaml>=6.0.2
+web3>=7.6.0
+eth-abi>=5.2.0
+eth-account>=0.13.4
+eth-utils>=5.1.0
+httpx>=0.28.0
+pytest>=8.3.0

@@ -1,0 +1,90 @@
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /bin
+    - /etc
+    - /proc
+    - /sandbox/scripts
+  read_write:
+    - /sandbox
+    - /tmp
+
+landlock:
+  compatibility: hard_requirement
+
+process:
+  run_as_user: sandbox
+  run_as_group: sandbox
+
+network_middlewares:
+  tx-firewall:
+    name: BlindVault Transaction Firewall
+    middleware: blindvault-guard
+    order: 10
+    on_error: fail_closed
+    endpoints:
+      include:
+        - "__HOST_IP__"
+
+network_policies:
+  anvil_rpc_readonly:
+    name: Anvil Read-Only EVM JSON-RPC
+    endpoints:
+      - host: "__HOST_IP__"
+        port: 18545
+        protocol: json-rpc
+        enforcement: enforce
+        allowed_ips:
+          - "__HOST_IP__/32"
+        rules:
+          - allow:
+              method: eth_chainId
+          - allow:
+              method: eth_blockNumber
+          - allow:
+              method: eth_getBalance
+          - allow:
+              method: eth_call
+          - allow:
+              method: eth_estimateGas
+          - allow:
+              method: eth_getTransactionReceipt
+        deny_rules:
+          - method: eth_sendRawTransaction
+          - method: eth_sendTransaction
+          - method: eth_sign
+          - method: personal_sign
+          - method: eth_signTypedData_v4
+          - method: wallet_addEthereumChain
+    binaries:
+      - path: /usr/bin/curl
+      - path: /usr/bin/python3.12
+
+  signing_relay:
+    name: BlindVault Host Signing Relay
+    endpoints:
+      - host: "__HOST_IP__"
+        port: 18546
+        protocol: rest
+        enforcement: enforce
+        allowed_ips:
+          - "__HOST_IP__/32"
+        credential_binding:
+          provider: blindvault-relay
+        rules:
+          - allow:
+              method: GET
+              path: /v1/policy-summary
+          - allow:
+              method: GET
+              path: /v1/airdrop-feed
+          - allow:
+              method: POST
+              path: /v1/sign
+    binaries:
+      - path: /usr/bin/curl
+      - path: /usr/bin/python3.12

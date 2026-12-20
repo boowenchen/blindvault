@@ -1,0 +1,92 @@
+{
+  "within_boundary": {
+    "exit_code": 0,
+    "output": {
+      "schema_version": 1,
+      "prover_version": "0.1.13",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "within_boundary",
+      "exit_code": 0,
+      "inputs": {
+        "candidate": "/home/ubuntu/dev/contests/openclaw-blindvault/.runtime/bench/candidate_good.yaml",
+        "boundary": "/home/ubuntu/dev/contests/openclaw-blindvault/.runtime/bench/boundary.yaml"
+      },
+      "counterexample": null,
+      "reason_code": null,
+      "reason": null
+    }
+  },
+  "exceeds_boundary_escalation": {
+    "exit_code": 1,
+    "output": {
+      "schema_version": 1,
+      "prover_version": "0.1.13",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "exceeds_boundary",
+      "exit_code": 1,
+      "inputs": {
+        "candidate": "/home/ubuntu/dev/contests/openclaw-blindvault/.runtime/bench/candidate_bad.yaml",
+        "boundary": "/home/ubuntu/dev/contests/openclaw-blindvault/.runtime/bench/boundary.yaml"
+      },
+      "counterexample": {
+        "domain": "network",
+        "binary": null,
+        "ancestor_binary": null,
+        "binary_identity_required": false,
+        "host": "172.17.0.1",
+        "destination_ip": "172.17.0.1",
+        "trusted_gateway": false,
+        "port": 18546,
+        "protocol": "rest",
+        "method": "POST",
+        "path": "/v1/"
+      },
+      "reason_code": null,
+      "reason": null
+    }
+  },
+  "full_policy_with_middleware_and_jsonrpc": {
+    "exit_code": 3,
+    "output": {
+      "schema_version": 1,
+      "prover_version": "0.1.13",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "unsupported",
+      "exit_code": 3,
+      "inputs": {
+        "candidate": "/home/ubuntu/dev/contests/openclaw-blindvault/.runtime/bench/policy.yaml",
+        "boundary": "/home/ubuntu/dev/contests/openclaw-blindvault/.runtime/bench/boundary.yaml"
+      },
+      "counterexample": null,
+      "reason_code": "unsupported_policy_shape",
+      "reason": "candidate policy uses network middleware controls"
+    }
+  }
+}

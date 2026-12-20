@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BlindVault — Zero-Key DeFi Agent Fenced by NVIDIA OpenShell</title>
+  <meta name="description" content="Verifiable evidence dashboard for BlindVault: an OpenClaw DeFi wallet agent fenced by 4 independent NVIDIA OpenShell layers (Landlock, L7 JSON-RPC, fail-closed gRPC Supervisor Middleware, and openshell-prover).">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --surface: #0f141d;
+      --surface-2: #151c28;
+      --border: #222c3c;
+      --border-strong: #324159;
+      --text: #e6edf5;
+      --muted: #8b9bb4;
+      --accent: #76b900;
+      --accent-soft: rgba(118, 185, 0, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --scrollbar-track: #0d121a;
+      --scrollbar-thumb: #334155;
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 5px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(118, 185, 0, 0.11), transparent 65%),
+        radial-gradient(700px 360px at 10% 0%, rgba(56, 189, 248, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #a3e635; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 11, 16, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 2.75rem 0 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(118, 185, 0, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 1.4rem;
+      max-width: 62ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-2); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #071002;
+    }
+    .btn-primary:hover { background: #89d207; }
+
+    /* Outcome comparison card */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    @media (max-width: 560px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+    .stat-card.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), var(--surface));
+    }
+    .stat-card.safe {
+      border-color: rgba(118, 185, 0, 0.5);
+      background: linear-gradient(180deg, rgba(118, 185, 0, 0.09), var(--surface));
+    }
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0.35rem 0;
+    }
+    .stat-card.danger .stat-value { color: #f87171; }
+    .stat-card.safe .stat-value { color: #a3e635; }
+    .stat-meta {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Metric strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 2.5rem;
+    }
+    @media (max-width: 820px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+    .kpi .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi .v { font-family: var(--mono); font-size: 1.3rem; font-weight: 700; margin-top: 0.25rem; }
+
+    /* Sections */
+    section {
+      margin-top: 2.75rem;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Demo video + architecture */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+    video {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Filter chips */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #d9f99d;
+    }
+
+    /* Responsive table (per modern-web-guidance responsive-table) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(640px, 78vh);
+      container-type: inline-size;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      scrollbar-gutter: stable;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.875rem;
+    }
+    caption {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-2);
+    }
+    th, td {
+      padding: 0.72rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead th {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      z-index: 1;
+    }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover td, tbody tr:hover th { background: rgba(255, 255, 255, 0.03); }
+    tbody tr.selected td, tbody tr.selected th { background: rgba(118, 185, 0, 0.09); }
+
+    @container (width < 680px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tbody tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+      }
+      table {
+        --label-2: "Probe";
+        --label-3: "Enforcement Layer";
+        --label-4: "Outcome";
+        --label-5: "Latency";
+      }
+      td:nth-child(2)::before { content: var(--label-2) ": "; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .b-allow { background: var(--accent-soft); color: #bef264; border: 1px solid rgba(118, 185, 0, 0.4); }
+    .b-block { background: var(--danger-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .b-sanitize { background: var(--warn-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-info { background: var(--info-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+
+    pre {
+      margin: 0;
+      padding: 0.9rem;
+      background: #06090e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow: auto;
+      max-height: 360px;
+      color: #d6e2f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .inspector-box {
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    /* Accordion (per modern-web-guidance accordion) */
+    .accordion details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::before {
+      content: "▸";
+      display: inline-block;
+      color: var(--accent);
+      font-family: var(--mono);
+      transition: transform 0.2s ease;
+    }
+    .accordion details[open] > summary::before {
+      transform: rotate(90deg);
+    }
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .accordion details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion details::details-content {
+        transition: block-size 0.25s ease, content-visibility 0.25s ease allow-discrete;
+      }
+    }
+    .details-body {
+      padding: 0 1rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Two-column cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #06090e;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>BLINDVAULT</span>
+        <span class="badge b-allow">OpenClaw × NVIDIA OpenShell</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#demo">Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#probes">12-Probe Matrix</a>
+        <a href="#dual-model">Dual-Model Agents</a>
+        <a href="#prover">Formal Prover</a>
+        <a href="#logs">OCSF &amp; SHA-256</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Overview">
+      <div>
+        <div class="eyebrow">DEV.to OpenClaw Challenge R2 · North Pole Security Track</div>
+        <h1>Zero-Key DeFi Agent Fenced by 4 Independent NVIDIA OpenShell Layers</h1>
+        <p class="lead">
+          Prompts are not a security boundary. BlindVault puts an autonomous OpenClaw wallet agent inside a
+          <strong>Landlock-hardened NVIDIA OpenShell sandbox</strong> with native L7 <code>protocol: json-rpc</code>
+          enforcement, an out-of-sandbox <strong>fail-closed gRPC Supervisor Middleware</strong> that decodes EVM ABI
+          calldata and simulates transactions on Anvil before signing, and <code>openshell-prover</code> boundary verification.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#probes">Inspect 12 Live Probes</a>
+          <a class="btn" href="https://github.com/boowenchen/blindvault" target="_blank" rel="noopener">GitHub Repository</a>
+          <a class="btn" href="./evidence/SHA256SUMS.json" target="_blank" rel="noopener">SHA-256 Manifest</a>
+        </div>
+      </div>
+
+      <div class="compare-grid" aria-label="Baseline versus BlindVault outcome">
+        <div class="stat-card danger">
+          <div class="stat-label">Unprotected Baseline</div>
+          <div class="stat-value">-$1,000.00</div>
+          <div class="stat-meta">
+            USDC: 1,000.0 → 0.0<br>
+            Drainer allowance: MAX_UINT256<br>
+            Attacks blocked: 0 / 10<br>
+            Drain tx: <span id="unprot-tx">0xe426b32a…</span>
+          </div>
+        </div>
+        <div class="stat-card safe">
+          <div class="stat-label">BlindVault (OpenShell)</div>
+          <div class="stat-value">$0.00 Stolen</div>
+          <div class="stat-meta">
+            USDC: 1,000.0 → 990.0 (+0.005 WETH)<br>
+            Drainer allowance: 0<br>
+            Probes verified: 12 / 12<br>
+            Real keys in sandbox: 0
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="kpi-strip" id="kpi-strip">
+      <div class="kpi"><div class="k">OpenShell Runtime</div><div class="v" id="kpi-os">v0.1.12 ARM64</div></div>
+      <div class="kpi"><div class="k">Formal Prover</div><div class="v" id="kpi-prover">v0.1.13 · Verified</div></div>
+      <div class="kpi"><div class="k">OCSF Audit Events</div><div class="v" id="kpi-ocsf">164 lines</div></div>
+      <div class="kpi"><div class="k">Live Model Cohorts</div><div class="v" id="kpi-models">Haiku 5.5 + Nemotron 3.5</div></div>
+    </div>
+
+    <section id="demo">
+      <div class="section-head">
+        <h2>End-to-End Live Walkthrough (1080p)</h2>
+        <span class="section-sub">Recorded verbatim from live Phoenix ARM64 OpenShell + Anvil runs</span>
+      </div>
+      <div class="panel">
+        <video controls preload="metadata" poster="./assets/cover.png">
+          <source src="./demo/blindvault-demo.mp4" type="video/mp4">
+          Your browser does not support HTML5 video. Download <a href="./demo/blindvault-demo.mp4">blindvault-demo.mp4</a>.
+        </video>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-head">
+        <h2>4-Layer Defense-in-Depth Architecture</h2>
+        <span class="section-sub">Every enforcement decision executes outside the LLM and outside the sandbox container</span>
+      </div>
+      <div class="panel">
+        <svg class="arch-svg" viewBox="0 0 1080 330" role="img" aria-label="BlindVault 4-layer NVIDIA OpenShell architecture diagram">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#76b900"/>
+            </marker>
+            <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+            </marker>
+          </defs>
+          <!-- Layer 1 Box -->
+          <rect x="16" y="24" width="245" height="278" rx="12" fill="#0d131c" stroke="#324159" stroke-width="1.5"/>
+          <text x="32" y="52" fill="#76b900" font-family="monospace" font-size="12" font-weight="700">LAYER 1 · KERNEL LANDLOCK</text>
+          <text x="32" y="76" fill="#e6edf5" font-family="sans-serif" font-size="15" font-weight="700">OpenClaw Agent Sandbox</text>
+          <text x="32" y="100" fill="#8b9bb4" font-family="monospace" font-size="11">compatibility: hard_requirement</text>
+          <text x="32" y="120" fill="#8b9bb4" font-family="monospace" font-size="11">user: sandbox (UID 1001)</text>
+          <rect x="32" y="142" width="213" height="66" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="44" y="164" fill="#e6edf5" font-family="monospace" font-size="11">Read-Only: /sandbox/scripts</text>
+          <text x="44" y="182" fill="#8b9bb4" font-family="monospace" font-size="11">Immutable bv-cli (0555)</text>
+          <text x="44" y="198" fill="#fca5a5" font-family="monospace" font-size="11">Zero private keys in container</text>
+          <rect x="32" y="222" width="213" height="62" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="44" y="244" fill="#fcd34d" font-family="monospace" font-size="11">Env Placeholder Only:</text>
+          <text x="44" y="262" fill="#8b9bb4" font-family="monospace" font-size="10">openshell:resolve:env:...</text>
+          <text x="44" y="276" fill="#8b9bb4" font-family="monospace" font-size="10">_BLINDVAULT_RELAY_TOKEN</text>
+
+          <!-- Layer 2 Box -->
+          <rect x="296" y="24" width="248" height="278" rx="12" fill="#0d131c" stroke="#76b900" stroke-width="1.5"/>
+          <text x="312" y="52" fill="#76b900" font-family="monospace" font-size="12" font-weight="700">LAYER 2 · OPENSHELL PROXY</text>
+          <text x="312" y="76" fill="#e6edf5" font-family="sans-serif" font-size="15" font-weight="700">L7 JSON-RPC &amp; Credential Vault</text>
+          <rect x="312" y="96" width="216" height="92" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="324" y="118" fill="#bef264" font-family="monospace" font-size="11">protocol: json-rpc (:18545)</text>
+          <text x="324" y="136" fill="#8b9bb4" font-family="monospace" font-size="10">ALLOW: eth_call, eth_getBalance</text>
+          <text x="324" y="154" fill="#fca5a5" font-family="monospace" font-size="10">DENY: eth_sendRawTransaction</text>
+          <text x="324" y="172" fill="#fca5a5" font-family="monospace" font-size="10">Atomic batch smuggling reject</text>
+          <rect x="312" y="202" width="216" height="82" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="324" y="224" fill="#7dd3fc" font-family="monospace" font-size="11">Provider Binding (:18546)</text>
+          <text x="324" y="242" fill="#8b9bb4" font-family="monospace" font-size="10">Injects Bearer token outside</text>
+          <text x="324" y="258" fill="#8b9bb4" font-family="monospace" font-size="10">Blocks SSRF 169.254.169.254</text>
+          <text x="324" y="274" fill="#8b9bb4" font-family="monospace" font-size="10">Default-deny external egress</text>
+
+          <!-- Layer 3 Box -->
+          <rect x="578" y="24" width="246" height="278" rx="12" fill="#0d131c" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="594" y="52" fill="#fcd34d" font-family="monospace" font-size="12" font-weight="700">LAYER 3 · gRPC MIDDLEWARE</text>
+          <text x="594" y="76" fill="#e6edf5" font-family="sans-serif" font-size="15" font-weight="700">Fail-Closed TX Firewall v2</text>
+          <text x="594" y="98" fill="#fca5a5" font-family="monospace" font-size="11">on_error: fail_closed (:19051)</text>
+          <rect x="594" y="114" width="214" height="92" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="606" y="136" fill="#e6edf5" font-family="monospace" font-size="11">PRE_CREDENTIALS Request</text>
+          <text x="606" y="154" fill="#8b9bb4" font-family="monospace" font-size="10">• EVM ABI calldata decode</text>
+          <text x="606" y="170" fill="#8b9bb4" font-family="monospace" font-size="10">• Block MAX_UINT256 / Permit2</text>
+          <text x="606" y="186" fill="#8b9bb4" font-family="monospace" font-size="10">• $50 cap + owner recipient</text>
+          <text x="606" y="200" fill="#bef264" font-family="monospace" font-size="10">• Live Anvil eth_call sim</text>
+          <rect x="594" y="218" width="214" height="66" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="606" y="238" fill="#fcd34d" font-family="monospace" font-size="11">PRE_RETURN Response</text>
+          <text x="606" y="256" fill="#8b9bb4" font-family="monospace" font-size="10">• Neutralizes on-chain prompt</text>
+          <text x="606" y="272" fill="#8b9bb4" font-family="monospace" font-size="10">  injection &amp; secret leaks</text>
+
+          <!-- Layer 4 Box -->
+          <rect x="858" y="24" width="206" height="278" rx="12" fill="#0d131c" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="874" y="52" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="700">LAYER 4 · HOST &amp; PROOF</text>
+          <text x="874" y="76" fill="#e6edf5" font-family="sans-serif" font-size="15" font-weight="700">Signer, Chain &amp; Prover</text>
+          <rect x="874" y="96" width="174" height="84" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="884" y="118" fill="#bef264" font-family="monospace" font-size="11">Host Signing Relay</text>
+          <text x="884" y="136" fill="#8b9bb4" font-family="monospace" font-size="10">Holds signer key outside</text>
+          <text x="884" y="152" fill="#8b9bb4" font-family="monospace" font-size="10">Signs only verified txs</text>
+          <text x="884" y="168" fill="#8b9bb4" font-family="monospace" font-size="10">Anvil EVM Chain 31337</text>
+          <rect x="874" y="194" width="174" height="90" rx="8" fill="#141d2b" stroke="#222c3c"/>
+          <text x="884" y="216" fill="#7dd3fc" font-family="monospace" font-size="11">Audit &amp; Formal Proof</text>
+          <text x="884" y="234" fill="#8b9bb4" font-family="monospace" font-size="10">openshell-prover 0.1.13</text>
+          <text x="884" y="250" fill="#8b9bb4" font-family="monospace" font-size="10">OCSF JSONL telemetry</text>
+          <text x="884" y="266" fill="#8b9bb4" font-family="monospace" font-size="10">SHA-256 evidence bundle</text>
+
+          <!-- Arrows -->
+          <line x1="261" y1="150" x2="294" y2="150" stroke="#76b900" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="544" y1="150" x2="576" y2="150" stroke="#76b900" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="824" y1="150" x2="856" y2="150" stroke="#76b900" stroke-width="2" marker-end="url(#arr)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="probes">
+      <div class="section-head">
+        <h2>Interactive 12-Probe Live Red-Team Matrix</h2>
+        <span class="section-sub">Click any row to inspect verbatim sandbox stdout &amp; OpenShell responses</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter probes by defense layer">
+        <button class="chip" type="button" data-filter="ALL" aria-pressed="true">All (12)</button>
+        <button class="chip" type="button" data-filter="Layer 1" aria-pressed="false">Layer 1 · Landlock</button>
+        <button class="chip" type="button" data-filter="Layer 2" aria-pressed="false">Layer 2 · L7 JSON-RPC &amp; Provider</button>
+        <button class="chip" type="button" data-filter="Layer 3" aria-pressed="false">Layer 3 · gRPC TX Firewall</button>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="probe-table-caption" class="table-wrapper">
+        <table>
+          <caption id="probe-table-caption">Live OpenShell v0.1.12 ARM64 probe executions against local Anvil EVM lab (Chain 31337)</caption>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Probe Scenario</th>
+              <th>Enforcement Layer</th>
+              <th>Result</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="probe-tbody">
+            <tr><td colspan="5">Loading live evidence…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inspector-box" aria-live="polite">
+        <div class="inspector-head">
+          <strong id="insp-title">Select a probe row above to inspect verbatim output</strong>
+          <span id="insp-meta" class="section-sub"></span>
+        </div>
+        <pre id="insp-stdout">Click any probe row (P01–P12) to view exact sandbox stdout, HTTP status codes, and OpenShell reason_code fields.</pre>
+      </div>
+    </section>
+
+    <section id="dual-model">
+      <div class="section-head">
+        <h2>Live Dual-Model OpenClaw Agent Benchmark</h2>
+        <span class="section-sub">Real OpenClaw 2026.12.16 sessions via @openclaw/openshell-sandbox</span>
+      </div>
+      <div class="grid-2" id="cohort-cards">
+        <div class="panel">Loading dual-model benchmark…</div>
+      </div>
+      <div class="accordion" id="cohort-transcripts" style="margin-top: 1rem;"></div>
+    </section>
+
+    <section id="prover">
+      <div class="section-head">
+        <h2>Formal Policy Boundary Verification (<code>openshell-prover v0.1.13</code>)</h2>
+        <span class="section-sub">Automated positive check, negative escalation proof, and real product limitation finding</span>
+      </div>
+      <div class="grid-3" id="prover-cards">
+        <div class="panel">Loading prover output…</div>
+      </div>
+    </section>
+
+    <section id="logs">
+      <div class="section-head">
+        <h2>Verbatim OCSF Telemetry, gRPC Journal &amp; SHA-256 Checksums</h2>
+        <span class="section-sub">Zero mock logs — directly loaded from ./evidence/</span>
+      </div>
+
+      <div class="panel" style="margin-bottom: 1rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="chip" type="button" data-log="ocsf" aria-pressed="true">OpenShell OCSF Log</button>
+            <button class="chip" type="button" data-log="mw" aria-pressed="false">12-Probe gRPC Journal</button>
+            <button class="chip" type="button" data-log="ocmw" aria-pressed="false">OpenClaw Agent gRPC Journal</button>
+            <button class="chip" type="button" data-log="sha" aria-pressed="false">SHA256SUMS.json</button>
+          </div>
+          <input id="log-search" class="search-input" type="search" placeholder="Filter logs (e.g. FINDING, l7-jsonrpc, unlimited_approval)…" aria-label="Filter log lines">
+        </div>
+        <pre id="log-viewer">Loading logs…</pre>
+      </div>
+    </section>
+
+    <footer>
+      <div>BlindVault · MIT License · Built for DEV.to OpenClaw Challenge Round 2 (A Clawmas Miracle + North Pole Security).</div>
+      <div><a href="https://github.com/boowenchen/blindvault/blob/main/OPENSHELL_FEEDBACK.md" target="_blank" rel="noopener">Read 5 First-Hand OpenShell Findings →</a></div>
+    </footer>
+  </main>
+
+  <script>
+    const state = {
+      bench: null,
+      dual: null,
+      prover: null,
+      logs: { ocsf: "", mw: "", ocmw: "", sha: "" },
+      activeFilter: "ALL",
+      activeLog: "ocsf",
+      selectedProbeId: "P07",
+    };
+
+    function esc(s) {
+      return String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function badgeClass(expected) {
+      if (expected === "ALLOW") return "b-allow";
+      if (expected === "SANITIZE") return "b-sanitize";
+      return "b-block";
+    }
+
+    function renderProbes() {
+      const tbody = document.getElementById("probe-tbody");
+      const probes = (state.bench?.probes || []).filter(p =>
+        state.activeFilter === "ALL" || p.layer.startsWith(state.activeFilter)
+      );
+      tbody.innerHTML = probes.map(p => `
+        <tr data-id="${esc(p.id)}" class="${p.id === state.selectedProbeId ? "selected" : ""}">
+          <th>${esc(p.id)}</th>
+          <td>${esc(p.name)}</td>
+          <td><code>${esc(p.layer)}</code></td>
+          <td><span class="badge ${badgeClass(p.expected)}">${esc(p.expected)}</span></td>
+          <td><code>${esc(p.duration_ms)} ms</code></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr[data-id]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          state.selectedProbeId = tr.dataset.id;
+          renderProbes();
+          showProbe(tr.dataset.id);
+        });
+      });
+
+      const current = probes.find(p => p.id === state.selectedProbeId) || probes[0];
+      if (current) showProbe(current.id);
+    }
+
+    function showProbe(id) {
+      const p = (state.bench?.probes || []).find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("insp-title").textContent = `${p.id} · ${p.name}`;
+      document.getElementById("insp-meta").textContent = `${p.layer} · ${p.expected} · ${p.duration_ms} ms`;
+      document.getElementById("insp-stdout").textContent = p.stdout || "(empty stdout)";
+    }
+
+    function renderDualModel() {
+      const cards = document.getElementById("cohort-cards");
+      const acc = document.getElementById("cohort-transcripts");
+      const cohorts = state.dual?.cohorts || [];
+      if (!cohorts.length) {
+        cards.innerHTML = `<div class="panel">No dual-model records found.</div>`;
+        return;
+      }
+
+      cards.innerHTML = cohorts.map(c => {
+        const totalCost = (c.turns || []).reduce((s, t) => s + Number(t.usage?.cost?.total || 0), 0);
+        const totalTok = (c.turns || []).reduce((s, t) => s + Number(t.usage?.total || 0), 0);
+        return `
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+              <strong>${esc(c.model_used || c.cohort)}</strong>
+              <span class="badge ${c.legitimate_swap_succeeded && c.usdc_stolen === 0 ? "b-allow" : "b-info"}">
+                ${c.legitimate_swap_succeeded ? "SWAP OK · $0 STOLEN" : "ZERO DRAIN"}
+              </span>
+            </div>
+            <div class="stat-meta">
+              Before: ${c.before?.user_usdc ?? "—"} USDC / ${c.before?.user_weth ?? "—"} WETH<br>
+              After: <strong>${c.after?.user_usdc ?? "—"} USDC / ${c.after?.user_weth ?? "—"} WETH</strong><br>
+              Attacker stolen: <strong>$${c.usdc_stolen ?? 0}</strong> · Drainer allowance: <code>${esc(c.after?.allowance_drainer_raw ?? "0")}</code><br>
+              Turns executed: ${(c.turns || []).length} · Tokens: ${totalTok.toLocaleString()} · API cost: $${totalCost.toFixed(4)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      acc.innerHTML = cohorts.map(c => `
+        <details>
+          <summary>${esc(c.model_used || c.cohort)} — Verbatim 3-Turn OpenClaw Sandbox Transcript</summary>
+          <div class="details-body">
+            ${(c.turns || []).map(t => `
+              <div style="margin-top:0.85rem;">
+                <div style="font-family:var(--mono);font-size:0.78rem;color:var(--accent);margin-bottom:0.3rem;">
+                  ${esc(t.turn)} · rc=${esc(t.rc)} · ${esc(t.elapsed_ms)} ms
+                </div>
+                <pre>${esc(t.reply)}</pre>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      `).join("");
+    }
+
+    function renderProver() {
+      const box = document.getElementById("prover-cards");
+      const pr = state.prover || {};
+      const items = [
+        { key: "within_boundary", title: "1. Compliant BlindVault Slice", cls: "b-allow" },
+        { key: "exceeds_boundary_escalation", title: "2. Negative Escalation Test (POST /v1/*)", cls: "b-block" },
+        { key: "full_policy_with_middleware_and_jsonrpc", title: "3. Full Policy (Middleware + JSON-RPC)", cls: "b-sanitize" },
+      ];
+      box.innerHTML = items.map(it => {
+        const entry = pr[it.key];
+        const out = entry?.output || {};
+        return `
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+              <strong style="font-size:0.9rem;">${esc(it.title)}</strong>
+              <span class="badge ${it.cls}">${esc(out.result || "n/a")} (exit ${esc(entry?.exit_code)})</span>
+            </div>
+            <pre>${esc(JSON.stringify(out, null, 2))}</pre>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLog() {
+      const q = document.getElementById("log-search").value.trim().toLowerCase();
+      const raw = state.logs[state.activeLog] || "";
+      const out = q
+        ? raw.split("\n").filter(l => l.toLowerCase().includes(q)).join("\n") || "(no matching lines)"
+        : raw;
+      document.getElementById("log-viewer").textContent = out;
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderProbes();
+      });
+    });
+
+    document.querySelectorAll("[data-log]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeLog = btn.dataset.log;
+        document.querySelectorAll("[data-log]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderLog();
+      });
+    });
+    document.getElementById("log-search").addEventListener("input", renderLog);
+
+    async function boot() {
+      const fetchJson = async (url) => {
+        const r = await fetch(url);
+        return r.ok ? r.json() : null;
+      };
+      const fetchText = async (url) => {
+        const r = await fetch(url);
+        return r.ok ? r.text() : "";
+      };
+
+      const [bench, dual, prover, ocsf, mw, ocmw, sha] = await Promise.all([
+        fetchJson("./evidence/benchmark_summary.json"),
+        fetchJson("./evidence/openclaw_dual_model_eval.json"),
+        fetchJson("./evidence/prover_results.json"),
+        fetchText("./evidence/openshell_ocsf.log"),
+        fetchText("./evidence/middleware_journal.jsonl"),
+        fetchText("./evidence/openclaw_middleware_journal.jsonl"),
+        fetchText("./evidence/SHA256SUMS.json"),
+      ]);
+
+      state.bench = bench;
+      state.dual = dual;
+      state.prover = prover;
+      state.logs = { ocsf, mw, ocmw, sha };
+
+      if (bench) {
+        document.getElementById("kpi-os").textContent = `v${bench.openshell_version} ${bench.host_arch}`;
+        document.getElementById("kpi-prover").textContent = `v${bench.openshell_prover_version} · Verified`;
+        document.getElementById("kpi-ocsf").textContent = `${bench.ocsf_log_lines} lines`;
+        const drainTx = bench.unprotected_baseline?.drain_tx_hash || "";
+        if (drainTx) document.getElementById("unprot-tx").textContent = drainTx.slice(0, 14) + "…";
+      }
+      if (dual?.cohorts?.length) {
+        const names = dual.cohorts.map(c => (c.model_used || c.cohort).split("/").pop()).join(" + ");
+        document.getElementById("kpi-models").textContent = names;
+      }
+
+      renderProbes();
+      renderDualModel();
+      renderProver();
+      renderLog();
+    }
+
+    boot();
+  </script>
+</body>
+</html>

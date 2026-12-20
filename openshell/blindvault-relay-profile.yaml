@@ -1,0 +1,12 @@
+id: blindvault-relay
+display_name: BlindVault Signing Relay
+description: Endpointless bearer credential for the BlindVault host-side signing relay
+category: other
+inference_capable: false
+
+credentials:
+  - name: relay_token
+    description: Opaque placeholder resolved by OpenShell proxy only on bound signing relay endpoints
+    env_vars:
+      - BLINDVAULT_RELAY_TOKEN
+    required: true

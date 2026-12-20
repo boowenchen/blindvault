@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.sh text eol=lf
+evidence/** -text
+docs/evidence/** -text
+*.png binary
+*.mp4 binary
