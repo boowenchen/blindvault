@@ -358,6 +358,16 @@
     tbody tr { cursor: pointer; }
     tbody tr:hover td, tbody tr:hover th { background: rgba(255, 255, 255, 0.03); }
     tbody tr.selected td, tbody tr.selected th { background: rgba(118, 185, 0, 0.09); }
+    .row-btn {
+      all: unset;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: underline dotted var(--border-strong);
+      text-underline-offset: 3px;
+    }
+    .row-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 
     @container (width < 680px) {
       table, thead, tbody, tr, th, td { display: block; }
@@ -593,7 +603,7 @@
         <span class="section-sub">Recorded verbatim from live Phoenix ARM64 OpenShell + Anvil runs</span>
       </div>
       <div class="panel">
-        <video controls preload="metadata" poster="./assets/cover.png">
+        <video controls preload="none" poster="./assets/cover.png">
           <source src="./demo/blindvault-demo.mp4" type="video/mp4">
           Your browser does not support HTML5 video. Download <a href="./demo/blindvault-demo.mp4">blindvault-demo.mp4</a>.
         </video>
@@ -802,7 +812,7 @@
       );
       tbody.innerHTML = probes.map(p => `
         <tr data-id="${esc(p.id)}" class="${p.id === state.selectedProbeId ? "selected" : ""}">
-          <th>${esc(p.id)}</th>
+          <th><button type="button" class="row-btn" data-select="${esc(p.id)}" aria-pressed="${p.id === state.selectedProbeId}">${esc(p.id)}</button></th>
           <td>${esc(p.name)}</td>
           <td><code>${esc(p.layer)}</code></td>
           <td><span class="badge ${badgeClass(p.expected)}">${esc(p.expected)}</span></td>
